@@ -8,7 +8,7 @@ function App() {
 
   // Data fetch karna
   const fetchAppointments = async () => {
-    const res = await axios.get('http://localhost:5000/api/appointments');
+    const res = await axios.get('https://vercel-front1-rouge.vercel.app/api/appointments');
     setAppointments(res.data);
   };
 
@@ -16,18 +16,18 @@ function App() {
     fetchAppointments();
   }, []);
 
-const API_URL = 'http://localhost:5000/api/appointments';
+const API_URL = 'https://vercel-front1-rouge.vercel.app/api/appointments';
   // Form submit karna
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await axios.post('http://localhost:5000/api/appointments', form);
+    await axios.post('https://vercel-front1-rouge.vercel.app/api/appointments', form);
     setForm({ patientName: '', doctorName: '', date: '', issue: '' });
     fetchAppointments();
   };
 
   // Delete karna
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:5000/api/appointments/${id}`);
+    await axios.delete(`https://vercel-front1-rouge.vercel.app/api/appointments/${id}`);
     fetchAppointments();
   };
   // 1. handleDelete ke niche yeh function add karein:
