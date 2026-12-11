@@ -5,7 +5,7 @@ function Checkout() {
     const amount = 500; // user ne jo select kiya
 
     // 1. Backend se order banao
-    const { data: order } = await axios.post('http://localhost:5000/api/payment/create-order', { amount });
+    const { data: order } = await axios.post('https://vercel-front1-rouge.vercel.app/api/payment/create-order', { amount });
 
     // 2. Razorpay checkout kholo
     const options = {
@@ -17,7 +17,7 @@ function Checkout() {
       order_id: order.id, // backend se aaya order id
       handler: async function (response) {
         // 3. Payment hone ke baad verify karo          api/payment
-        const verify = await axios.post('http://localhost:5000/api/payment/verify-payment', {
+        const verify = await axios.post('https://vercel-front1-rouge.vercel.app/api/payment/verify-payment', {
           razorpay_order_id: response.razorpay_order_id,
           razorpay_payment_id: response.razorpay_payment_id,
           razorpay_signature: response.razorpay_signature,
